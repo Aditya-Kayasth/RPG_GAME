@@ -2,10 +2,19 @@ export default {
 	id: 7,
 	chat: [
 		{
-			leftPortraitName: 'lucius_portrait_beard',
-			leftName: 'Lucius',
+			leftPortraitName: '',
+			leftName: 'Game Master',
 			left: true,
-			message: "- I'm so glad the house is clean and organized.",
+			message: 'A true leader respects his people.',
+			rightPortraitName: '',
+			rightName: '',
+			right: false,
+		},
+		{
+			leftPortraitName: '',
+			leftName: 'Game Master',
+			left: true,
+			message: "Shivaji Maharaj strictly ordered his soldiers never to harm civilians, women, or places of worship during any military campaign. His discipline was legendary.",
 			rightPortraitName: '',
 			rightName: '',
 			right: false,

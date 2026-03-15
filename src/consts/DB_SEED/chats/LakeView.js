@@ -2,10 +2,19 @@ export default {
 	id: 8,
 	chat: [
 		{
-			leftPortraitName: 'lucius_portrait_beard',
-			leftName: 'Lucius',
+			leftPortraitName: '',
+			leftName: 'Game Master',
 			left: true,
-			message: '- I could stand here ans look at this view all day long.....',
+			message: 'Shivaji Maharaj is known as the Father of the Indian Navy.',
+			rightPortraitName: '',
+			rightName: '',
+			right: false,
+		},
+		{
+			leftPortraitName: '',
+			leftName: 'Game Master',
+			left: true,
+			message: 'He foresaw the importance of the sea and built powerful naval forts like Sindhudurg and Vijaydurg to protect the coastline.',
 			rightPortraitName: '',
 			rightName: '',
 			right: false,

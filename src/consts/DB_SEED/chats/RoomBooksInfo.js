@@ -2,11 +2,19 @@ export default {
 	id: 4,
 	chat: [
 		{
-			leftPortraitName: 'lucius_portrait_beard',
-			leftName: 'Lucius',
+			leftPortraitName: '',
+			leftName: 'Game Master',
 			left: true,
-			message:
-				"- There is only one book here that I haven't read. I will come back here to read it once I'm able to find my glasses.",
+			message: 'These records detail the Maratha intelligence network.',
+			rightPortraitName: '',
+			rightName: '',
+			right: false,
+		},
+		{
+			leftPortraitName: '',
+			leftName: 'Game Master',
+			left: true,
+			message: 'Led by Bahirji Naik, this spy network was so efficient that Maharaj rarely fought a battle without knowing the enemy\'s exact movements.',
 			rightPortraitName: '',
 			rightName: '',
 			right: false,

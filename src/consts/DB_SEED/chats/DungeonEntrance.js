@@ -2,10 +2,19 @@ export default {
 	id: 9,
 	chat: [
 		{
-			leftPortraitName: 'lucius_portrait_beard',
-			leftName: 'Lucius',
+			leftPortraitName: '',
+			leftName: 'Game Master',
 			left: true,
-			message: 'Be careful not to fall in this hole! They say there is a dungeon down there.',
+			message: 'The Sahyadri mountains were the greatest allies of the Marathas.',
+			rightPortraitName: '',
+			rightName: '',
+			right: false,
+		},
+		{
+			leftPortraitName: '',
+			leftName: 'Game Master',
+			left: true,
+			message: "Using 'Ganimi Kava' (guerrilla warfare), they used the rugged terrain to defeat massive Mughal and Adilshahi armies.",
 			rightPortraitName: '',
 			rightName: '',
 			right: false,
