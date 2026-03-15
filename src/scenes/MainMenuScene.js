@@ -73,6 +73,29 @@ export class MainMenuScene extends Phaser.Scene {
         // Prevents video freeze when game is out of focus (i.e. user changes tab on the browser)
         this.video.setPaused(false);
 
+        // Game title
+        this.titleText = this.add
+            .text(this.cameras.main.midPoint.x, this.cameras.main.midPoint.y - 150, 'Swarajya', {
+                fontSize: '50px',
+                fontFamily: '"Press Start 2P"',
+                fill: '#FFD700',
+                stroke: '#000000',
+                strokeThickness: 6,
+                align: 'center',
+            })
+            .setOrigin(0.5, 0.5);
+
+        this.subtitleText = this.add
+            .text(this.cameras.main.midPoint.x, this.cameras.main.midPoint.y - 90, 'Shivaji Maharaj', {
+                fontSize: '30px',
+                fontFamily: '"Press Start 2P"',
+                fill: '#FFD700',
+                stroke: '#000000',
+                strokeThickness: 5,
+                align: 'center',
+            })
+            .setOrigin(0.5, 0.5);
+
         this.sound.volume = 0.35;
         this.themeSound = this.sound.add('forest', {
             loop: true,
@@ -117,6 +140,8 @@ export class MainMenuScene extends Phaser.Scene {
      */
     resizeAll(size) {
         if (size && this && this.cameras && this.cameras.main) {
+            this.titleText.setPosition(size.width / 2, size.height / 2 - 150);
+            this.subtitleText.setPosition(size.width / 2, size.height / 2 - 90);
             this.gameStartText.setPosition(size.width / 2, size.height / 2);
             this.creditsText.setPosition(this.gameStartText.x, this.gameStartText.y + 60);
             this.video.setPosition(this.cameras.main.x, this.cameras.main.y);
