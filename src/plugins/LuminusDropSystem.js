@@ -1,3 +1,4 @@
+import Phaser from 'phaser';
 import { EnemiesSeedConfig } from '../consts/enemies/EnemiesSeedConfig';
 import { Item } from '../entities/Item';
 import { PlayerDrops } from '../models/EntityDrops';
@@ -33,29 +34,36 @@ export class LuminusDropSystem {
 		this.drops = entity.drops;
 
 		/**
-		 * Drops the items from an entity.
+		 * Drops the items from an entity. Now triggers a QuizScene instead of physical drops.
 		 */
 		this.dropItems = () => {
-			let zone = this.scene.add.zone(this.entity.container.x, this.entity.container.y, 16, 16);
-			var spriteBounds = Phaser.Geom.Rectangle.Inflate(Phaser.Geom.Rectangle.Clone(zone), 0, 0);
-
-			this.drops.forEach((drop) => {
-				const chance = Math.random() * 100;
-				if (drop.chance - chance >= 0 || drop.chance === 100) {
-					const pos = Phaser.Geom.Rectangle.Random(spriteBounds);
-					let item = new Item(this.scene, pos.x, pos.y - 20, drop.id);
-					this.scene.tweens.add({
-						targets: item,
-						props: {
-							y: {
-								value: item.y - 4,
-							},
-						},
-						duration: 2000,
-						loop: -1,
-						yoyo: true,
+			this.scene.scene.pause();
+			this.scene.scene.launch('QuizScene', {
+				onWin: () => {
+					this.scene.scene.resume();
+					console.log('Quiz won! Granting reward.');
+					// Grant reward: drop items using original logic
+					let zone = this.scene.add.zone(this.entity.container.x, this.entity.container.y, 16, 16);
+					var spriteBounds = Phaser.Geom.Rectangle.Inflate(Phaser.Geom.Rectangle.Clone(zone), 0, 0);
+					this.drops.forEach((drop) => {
+						const chance = Math.random() * 100;
+						if (drop.chance - chance >= 0 || drop.chance === 100) {
+							const pos = Phaser.Geom.Rectangle.Random(spriteBounds);
+							let item = new Item(this.scene, pos.x, pos.y - 20, drop.id);
+							this.scene.tweens.add({
+								targets: item,
+								props: { y: { value: item.y - 4 } },
+								duration: 2000,
+								loop: -1,
+								yoyo: true,
+							});
+						}
 					});
-				}
+				},
+				onLose: () => {
+					this.scene.scene.resume();
+					console.log('Quiz lost. No reward granted.');
+				},
 			});
 		};
 	}
