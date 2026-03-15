@@ -6,8 +6,8 @@ import { JoystickScene } from './scenes/JoystickScene';
 import { HUDScene } from './scenes/HUDScene';
 import { PreloadScene } from './scenes/PreloadScene';
 import { VideoPlayerScene } from './scenes/VideoPlayerScene';
-import { IntroScene } from './scenes/IntroScene';
 import { SettingScene } from './scenes/SettingScene';
+import { QuizScene } from './scenes/QuizScene';
 import OutlinePostFx from 'phaser3-rex-plugins/plugins/outlinepipeline.js';
 import OutlinePipelinePlugin from 'phaser3-rex-plugins/plugins/outlinepipeline-plugin.js';
 import YoutubePlayerPlugin from 'phaser3-rex-plugins/plugins/youtubeplayer-plugin.js';
@@ -30,7 +30,6 @@ const config = {
     scene: [
         // Preload should come first
         PreloadScene,
-        IntroScene,
         MainScene,
         DungeonScene,
         MobileCheckScene,
@@ -45,6 +44,7 @@ const config = {
         SettingScene,
         VideoPlayerScene,
         AttributeScene,
+        QuizScene,
     ],
     input: {
         gamepad: true,
